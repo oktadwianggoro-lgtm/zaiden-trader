@@ -584,8 +584,43 @@
     });
   }
 
+  function setupMethodologyDrawers() {
+    $$('.methodology-panel').forEach((panel) => {
+      if (panel.closest('.method-drawer')) return;
+      const title = panel.querySelector('h3')?.textContent?.trim() || 'Cara baca & Metodologi';
+      const details = document.createElement('details');
+      details.className = 'method-drawer';
+      const summary = document.createElement('summary');
+      summary.className = 'method-drawer-toggle';
+      summary.innerHTML = `<span>ⓘ Cara baca &amp; Metodologi <small>— ${esc(title)}</small></span><span class="method-drawer-chevron">▾</span>`;
+      const body = document.createElement('div');
+      body.className = 'method-drawer-body';
+      panel.parentNode.insertBefore(details, panel);
+      body.appendChild(panel);
+      details.append(summary, body);
+    });
+    $$('.analysis-disclaimer').forEach((strip) => {
+      if (strip.querySelector('button') || strip.classList.contains('compact-strip')) return;
+      strip.classList.add('compact-strip');
+      const section = strip.closest('.view');
+      const drawer = section?.querySelector('.method-drawer');
+      if (drawer) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'disclaimer-guide-link';
+        btn.textContent = 'Cara baca ▾';
+        btn.addEventListener('click', () => {
+          drawer.open = true;
+          drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        strip.appendChild(btn);
+      }
+    });
+  }
+
   async function initialize() {
     bindEvents();
+    setupMethodologyDrawers();
     try {
       setBoot('Menghubungkan SQLite…', 12, 'data/zaiden_trader.db');
       databaseInfo = await apiRequest('/api/health');

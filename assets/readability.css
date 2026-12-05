@@ -13,3 +13,65 @@
 .nav-item b, .nav-item b[style] { font-size: 11px !important; padding: 2px 6px !important; }
 .score-zones small, .flow-table th small, .matrix-axis-x, .matrix-axis-y { font-size: 11px !important; }
 .svg-reference-label { font-size: 11px; }
+
+/* Collapsible Cara baca & Metodologi drawer + compact disclaimer strip */
+.method-drawer {
+  margin-top: 14px;
+  border: 1px solid var(--line, #e6eaf0);
+  border-radius: 12px;
+  background: var(--card, #fff);
+  overflow: hidden;
+}
+.method-drawer-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink, #172033);
+}
+.method-drawer-toggle:hover { background: rgba(47, 104, 232, 0.04); }
+.method-drawer-toggle small {
+  font-weight: 500;
+  color: var(--muted, #748096);
+  font-size: 12px;
+}
+.method-drawer-body { padding: 0 18px 18px; border-top: 1px solid var(--line, #e6eaf0); }
+.method-drawer .methodology-panel { margin-top: 14px; border: 0; padding: 0; box-shadow: none; background: transparent; }
+.method-drawer:not([open]) .method-drawer-chevron { transform: rotate(0deg); }
+.method-drawer[open] .method-drawer-chevron { transform: rotate(180deg); }
+.method-drawer-chevron { display: inline-block; transition: transform .18s ease; color: var(--muted, #748096); }
+
+.analysis-disclaimer.compact-strip {
+  padding: 6px 2px;
+  margin-bottom: 10px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 8px;
+}
+.analysis-disclaimer.compact-strip > span:first-child {
+  width: 18px; height: 18px; font-size: 11px;
+}
+.analysis-disclaimer.compact-strip p {
+  font-size: 12px;
+  color: var(--muted, #748096);
+}
+.disclaimer-guide-link {
+  border: 0;
+  background: transparent;
+  color: var(--blue, #2f68e8);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.disclaimer-guide-link:hover { text-decoration: underline; }

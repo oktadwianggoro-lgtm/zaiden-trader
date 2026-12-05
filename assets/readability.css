@@ -1,0 +1,15 @@
+/* Readability pass: no text below 12px. Loaded last. */
+.section-kicker, .breadcrumb, .cell-sub, th,
+.metric-copy span, .metric-copy small, .last-sync small, .pill,
+.freshness-badge, .method-version, .methodology-head p,
+.method-card p, .method-card > b, .logic-flow b, .logic-flow span,
+.weight-breakdown span, .weight-breakdown small,
+.score-weight-legend span, .chart-legend, .rsi-bands,
+.matrix-cell span, .matrix-cell b, .sync-status, .analysis-disclaimer small,
+.panel-head p, .data-card-head p,
+.screener-summary small, .boot-card small {
+  font-size: 12px !important;
+}
+.nav-item b, .nav-item b[style] { font-size: 11px !important; padding: 2px 6px !important; }
+.score-zones small, .flow-table th small, .matrix-axis-x, .matrix-axis-y { font-size: 11px !important; }
+.svg-reference-label { font-size: 11px; }

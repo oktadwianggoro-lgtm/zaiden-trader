@@ -429,21 +429,21 @@
 
 .vib-item { font-size: 11px; color: #6ee7b7; margin-bottom: 4px; }
 
-.metrics-grid {
+#weeklyView .metrics-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   margin-bottom: 16px;
 }
 
-.metric-card {
+#weeklyView .metric-card {
   background: var(--surface, #1a1f2e);
   border: 1px solid var(--border, #2a3050);
   border-radius: 10px;
   padding: 16px;
 }
 
-.metric-holdout {
+#weeklyView .metric-holdout {
   border-color: #10b981;
   background: rgba(16,185,129,0.04);
 }
@@ -797,7 +797,7 @@
 /* ── Responsive ──────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
   .weekly-status-grid { grid-template-columns: 1fr 1fr; }
-  .metrics-grid { grid-template-columns: 1fr; }
+  #weeklyView .metrics-grid { grid-template-columns: 1fr; }
   .settings-ops-grid { grid-template-columns: 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
   .sp-grid { grid-template-columns: 1fr 1fr; }

@@ -300,22 +300,22 @@
   function switchView(view) {
     state.view = view;
     const config = {
-      dashboard: ['Dashboard Kepemilikan Saham', 'Pantau struktur kepemilikan saham di atas 1% secara menyeluruh.', 'DASHBOARD', '＋ Input data'],
+      dashboard: ['Dashboard', 'Pantau struktur kepemilikan saham di atas 1% secara menyeluruh.', 'DASHBOARD', '＋ Input data'],
       ownership: ['Database Kepemilikan >1%', 'Input, perbarui, cari, dan analisis posisi investor.', 'KEPEMILIKAN', '＋ Tambah kepemilikan'],
       stocks: ['Master Data Saham IDX', 'Kelola referensi saham tercatat di Bursa Efek Indonesia.', 'MASTER IDX', '＋ Tambah saham'],
       market: ['Market Pulse', 'Baca breadth, partisipasi, aktivitas, dan arus asing seluruh pasar.', 'ANALISIS / MARKET PULSE', null],
       screener: ['Technical Screener', 'Saring saham berdasarkan tren, momentum, likuiditas, aktivitas, dan flow.', 'ANALISIS / SCREENER', null],
-      signals: ['Prediksi Sinyal Beli', 'Rekomendasi saham berpotensi naik dengan Target Profit & Stop Loss berbasis indikator teknikal.', 'ANALISIS / PREDIKSI SINYAL', null],
-      stocklab: ['Zaiden Stock 360', 'Bedah satu saham dengan indikator teknikal, likuiditas, flow, dan kepemilikan terintegrasi.', 'ANALISIS / STOCK 360', null],
+      signals: ['Prediksi Sinyal', 'Rekomendasi saham berpotensi naik dengan Target Profit & Stop Loss berbasis indikator teknikal.', 'ANALISIS / PREDIKSI SINYAL', null],
+      stocklab: ['Stock Lab', 'Bedah satu saham dengan indikator teknikal, likuiditas, flow, dan kepemilikan terintegrasi.', 'ANALISIS / STOCK 360', null],
       flow: ['Flow & Likuiditas', 'Pantau akumulasi asing, distribusi, dan aktivitas yang tidak biasa.', 'ANALISIS / FLOW', null],
       daily: ['Data Harian IDX', 'Jelajahi isi tabel ringkasan saham harian langsung dari SQLite.', 'DATABASE / DATA HARIAN', null],
       accumulation: ['Akumulasi Transaksi', 'Analisis akumulasi volume, nilai, frekuensi, dan transaksi asing dalam rentang waktu terstruktur.', 'ANALISIS / AKUMULASI', null],
       broker: ['Aktivitas Broker', 'Pantau dominasi, tren, dan profil lengkap setiap broker anggota bursa IDX.', 'ANALISIS / BROKER', null],
       chat: ['Zaiden AI', 'Tanya apa saja tentang data pasar saham Anda dalam Bahasa Indonesia.', 'AI / ZAIDEN CHAT', null],
       settings: ['Pengaturan Tampilan', 'Sesuaikan tema, warna, tipografi, dan tata letak sesuai selera Anda.', 'PREFERENSI / PENGATURAN', null],
-      watchlist: ['Watchlist Saya 📌', 'Pantau saham pilihan Anda secara real-time lengkap dengan sinyal, RSI, dan P/L.', 'ANALISIS / WATCHLIST', null],
-      weekly: ['IDX Weekly High-Confidence 🧠', 'Sinyal bullish berbasis ML · Precision target ≥90% · Horizon 5 hari perdagangan.', 'ML / IDX WEEKLY HC', null],
-      idx_intelligence: ['Zaiden BDM Intelligence', 'Analisis mendalam dengan puluhan metrik teknikal, likuiditas, dan aliran dana (flow) terintegrasi.', 'ZAIDEN BDM', null],
+      watchlist: ['Watchlist Saya', 'Pantau saham pilihan Anda secara real-time lengkap dengan sinyal, RSI, dan P/L.', 'ANALISIS / WATCHLIST', null],
+      weekly: ['IDX Weekly HC', 'Sinyal bullish berbasis ML · Precision target ≥90% · Horizon 5 hari perdagangan.', 'ML / IDX WEEKLY HC', null],
+      idx_intelligence: ['Zaiden Fundamental Review', 'Analisis mendalam dengan puluhan metrik teknikal, likuiditas, dan aliran dana (flow) terintegrasi.', 'ZAIDEN BDM', null],
     }[view];
     if (!config) return;
     $$('.view').forEach((element) => { element.hidden = element.id !== `${view}View`; });
@@ -326,6 +326,7 @@
     $('#primaryAddBtn').hidden = !config[3];
     if (config[3]) $('#primaryAddBtn').textContent = config[3];
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.hash !== `#${view}`) history.replaceState(null, '', `#${view}`);
     document.dispatchEvent(new CustomEvent('zaiden:viewchange', { detail: { view } }));
   }
 
@@ -601,6 +602,14 @@
     }
     setBoot('Dashboard siap', 100, `${fmt(ownership.length)} posisi · ${fmt(stocks.length)} saham IDX`);
     renderAll();
+    const hashView = location.hash.slice(1).toLowerCase().replace(/view$/, '');
+    const startView = $$('.nav-item').map((el) => el.dataset.view).find((v) => v.toLowerCase() === hashView) || 'market';
+    switchView(startView);
+    window.addEventListener('hashchange', () => {
+      const h = location.hash.slice(1).toLowerCase().replace(/view$/, '');
+      const target = $$('.nav-item').map((el) => el.dataset.view).find((v) => v.toLowerCase() === h);
+      if (target && target !== state.view) switchView(target);
+    });
     window.zaidenDatabaseInfo = { ...databaseInfo };
     window.zaidenStockMaster = stocks.map((row) => ({ code: row.code, name: row.company_name }));
     document.dispatchEvent(new CustomEvent('zaiden:database-ready', { detail: window.zaidenDatabaseInfo }));

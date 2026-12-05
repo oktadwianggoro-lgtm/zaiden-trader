@@ -819,7 +819,7 @@ class AppHandler(BaseHTTPRequestHandler):
             relative = Path(unquote(request_path.lstrip("/")))
             file_path = (ROOT / relative).resolve()
             assets_root = (ROOT / "assets").resolve()
-            if assets_root not in file_path.parents or file_path.suffix.lower() not in {".css", ".js", ".png", ".svg", ".ico"}:
+            if assets_root not in file_path.parents or file_path.suffix.lower() not in {".css", ".js", ".png", ".svg", ".ico", ".woff2", ".woff"}:
                 return self.send_json({"error": "File tidak ditemukan."}, 404)
         elif request_path.startswith("/icon/"):
             relative = Path(unquote(request_path.lstrip("/")))
@@ -1232,6 +1232,8 @@ def main() -> None:
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     migrate()
+    if ML_WEEKLY_AVAILABLE:
+        ml_weekly_migrate(str(DB_PATH))
     if args.port_tries < 1:
         raise SystemExit("Nilai --port-tries minimal 1.")
     server = None

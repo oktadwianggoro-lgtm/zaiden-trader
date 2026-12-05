@@ -193,6 +193,12 @@ def build_dataset(
     if step_days > 1:
         available_dates = available_dates[::step_days]
 
+    if not available_dates:
+        raise ValueError(
+            f"Data historis belum cukup untuk training ML: tersedia {len(all_dates_in_db)} hari bursa, "
+            f"minimal dibutuhkan lebih dari {lookback_days} hari bursa untuk lookback indikator (disarankan data mulai 2023/2020)."
+        )
+
     log.info("Signal dates: %d (step=%d)", len(available_dates), step_days)
     if progress_cb: progress_cb(10, f"Tanggal sinyal: {len(available_dates)}, menghitung fitur...")
 

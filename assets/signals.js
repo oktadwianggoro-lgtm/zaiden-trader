@@ -97,7 +97,8 @@
   /* ── Render error ────────────────────────────────────────────────── */
   function renderError(msg) {
     const el = $('#signalsGrid');
-    if (el) el.innerHTML = `<div class="signals-error">⚠️ ${esc(msg)}</div>`;
+    if (el) el.innerHTML = `<div class="signals-error"><div>⚠️ ${esc(msg)}</div><button type="button" class="btn secondary" id="signalsRetryBtn" style="margin-top:10px">↻ Coba lagi</button></div>`;
+    $('#signalsRetryBtn')?.addEventListener('click', () => loadSignals(state.horizon));
   }
 
   /* ── Score bar ───────────────────────────────────────────────────── */
@@ -371,6 +372,11 @@
         });
       });
     }
+
+    // Sync active horizon button with state.horizon
+    $$('#signalsHorizonTabs .sig-horizon-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.horizon === state.horizon);
+    });
 
     // Load data if not already loaded
     if (!state.data && !state.loading) {

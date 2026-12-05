@@ -99,7 +99,7 @@ function renderWeeklyStatusBanner(status, errMsg = '') {
     el.innerHTML = `
       <div class="weekly-status-error">
         ❌ Gagal memuat status sistem.
-        <br><small style="color:#64748b;font-size:10px">Pastikan server sudah di-restart setelah update kode. Tekan <strong>F5</strong> untuk reload, atau jalankan ulang BUKA-APLIKASI.bat.</small>
+        <br><small style="color:#64748b;font-size:12px">Pastikan server lokal berjalan dan tabel ML sudah siap. Tekan <strong>F5</strong> untuk memuat ulang, atau restart server Python.</small>
         <br><button onclick="loadWeeklyStatus()" style="margin-top:8px;padding:5px 14px;background:#1e293b;border:1px solid #334155;color:#94a3b8;border-radius:5px;cursor:pointer;font-size:11px">🔄 Coba Lagi</button>
       </div>`;
     return;

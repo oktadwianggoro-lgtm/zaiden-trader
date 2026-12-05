@@ -132,7 +132,10 @@
       // Render info badge
       const rd = $('#brokerDailyRangeInfo');
       const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
-      if (rd && data.actual_from) {
+      if (!data.available_dates?.length) {
+        set('#brokerDrpLabel', 'Belum ada data');
+        if (rd) rd.textContent = 'Belum ada data aktivitas broker di database lokal.';
+      } else if (rd && data.actual_from) {
         rd.innerHTML = `Menampilkan aktivitas dari <b>${data.actual_from}</b> s.d. <b>${data.actual_to}</b> (${data.actual_days} hari bursa).`;
       }
       set('#brokerLatestDateHero', data.available_dates && data.available_dates.length ? data.available_dates[0] : '—');
@@ -180,8 +183,10 @@
       th.textContent = raw+arrow;
     });
 
-    if (!page.length) {
-      setTbody('#brokerDailyBody', 8, `<tr><td colspan="8" class="loading-cell">Data tidak ditemukan.</td></tr>`);
+    if (!items.length) {
+      setTbody('#brokerDailyBody', 8, `<tr><td colspan="8" class="loading-cell"><div style="padding:18px 8px"><p style="margin:0 0 10px;color:#64748b">Belum ada data aktivitas broker di database lokal.</p><button type="button" class="btn primary" onclick="document.getElementById('brokerSyncBtn')?.click()">🔄 Tarik Data Broker IDX</button></div></td></tr>`);
+    } else if (!page.length) {
+      setTbody('#brokerDailyBody', 8, `<tr><td colspan="8" class="loading-cell">Broker tidak ditemukan untuk pencarian tersebut.</td></tr>`);
     } else {
       $('#brokerDailyBody').innerHTML = page.map(r => `
         <tr class="broker-row" data-code="${esc(r.code)}">
@@ -215,7 +220,7 @@
     const el = $('#brokerDailyChart');
     if (!el) return;
     const top = items.slice(0,10);
-    if (!top.length) { el.innerHTML='<div class="broker-chart-empty">Tidak ada data.</div>'; return; }
+    if (!top.length) { el.innerHTML='<div class="broker-chart-empty" style="display:grid;place-items:center;gap:8px;padding:24px"><span style="color:#64748b">Belum ada data broker. Klik <b>Perbarui Data IDX</b> di atas untuk menarik data.</span></div>'; return; }
 
     const maxV = top[0].nilai || 1;
     const COLORS = ['#2f68e8','#7658d6','#18a06f','#dc9624','#3b91a4','#d65463','#5e7ec8','#a36bc1','#2a9d8f','#e9c46a'];

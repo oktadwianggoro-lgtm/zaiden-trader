@@ -75,3 +75,22 @@
   white-space: nowrap;
 }
 .disclaimer-guide-link:hover { text-decoration: underline; }
+
+/* Unified SVG sidebar icons */
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+.nav-icon svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}

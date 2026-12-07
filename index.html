@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="./assets/themes.css?v=20260712-01">
   <link rel="stylesheet" href="./assets/chat.css?v=20260712-01">
   <link rel="stylesheet" href="./assets/weekly_styles.css?v=20260727-02">
-  <link rel="stylesheet" href="./assets/readability.css?v=20261207-02">
+  <link rel="stylesheet" href="./assets/readability.css?v=20261207-03">
   <link rel="stylesheet" href="./assets/print.css" media="print">
   <!-- Early theme/settings load: prevents FOUC -->
   <script>
@@ -40,34 +40,18 @@
   <aside class="sidebar">
     <div class="brand"><span class="brand-logo"><img src="./assets/brand-icon.png" alt="Zaiden Trader"></span><div><strong>Zaiden Trader<span>.</span></strong><small>Equity Intelligence</small></div></div>
     <div class="sidebar-menu">
-      <div class="nav-label">ANALISIS PASAR</div>
+      <div class="nav-label">ANALISIS &amp; TRADING</div>
       <nav>
-        <button class="nav-item" data-view="market" aria-label="Market Pulse" title="Market Pulse"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span>Market Pulse</span></button>
-        <button class="nav-item" data-view="screener" aria-label="Technical Screener" title="Technical Screener"><span class="nav-icon"><svg viewBox="0 0 24 24"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg></span><span>Technical Screener</span></button>
-        <button class="nav-item" data-view="signals" aria-label="Prediksi Sinyal" title="Prediksi Sinyal Beli"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>Prediksi Sinyal</span></button>
-        <button class="nav-item" data-view="stocklab" aria-label="Stock Lab" title="Stock Lab"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span>Stock Lab</span></button>
+        <button class="nav-item active" data-view="market" aria-label="Pasar Hari Ini" title="Pasar Hari Ini — Pulse, Flow, Akumulasi, Broker"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span>Pasar Hari Ini</span></button>
+        <button class="nav-item" data-view="screener" aria-label="Temukan Saham" title="Temukan Saham — Screener, Sinyal, ML Weekly"><span class="nav-icon"><svg viewBox="0 0 24 24"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg></span><span>Temukan Saham</span></button>
+        <button class="nav-item" data-view="stocklab" aria-label="Bedah Saham" title="Bedah Saham — Stock Lab &amp; Fundamental"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span>Bedah Saham</span></button>
         <button class="nav-item" data-view="watchlist" aria-label="Watchlist Saya" title="Watchlist Saya"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span>Watchlist Saya</span></button>
-        <button class="nav-item" data-view="flow" aria-label="Flow dan Likuiditas" title="Flow &amp; Likuiditas"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></span><span>Flow &amp; Likuiditas</span></button>
-        <button class="nav-item" data-view="accumulation" aria-label="Akumulasi Transaksi" title="Akumulasi Transaksi"><span class="nav-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span>Akumulasi Transaksi</span></button>
-        <button class="nav-item" data-view="broker" aria-label="Aktivitas Broker" title="Aktivitas Broker"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><span>Aktivitas Broker</span></button>
-        <button class="nav-item" data-view="daily" aria-label="Data Harian" title="Data Harian"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Data Harian</span><b id="dailyBadge">—</b></button>
+        <button class="nav-item" data-view="chat" aria-label="Zaiden AI Chat" title="Zaiden AI"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Zaiden AI</span><b class="badge-ai">AI</b></button>
       </nav>
-      <div class="nav-label nav-label-spaced" style="margin-top:6px">KECERDASAN BUATAN</div>
+      <div class="nav-label nav-label-spaced">SISTEM &amp; DATA</div>
       <nav>
-        <button class="nav-item" data-view="weekly" aria-label="IDX Weekly High-Confidence" title="IDX Weekly High-Confidence ML"><span class="nav-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><span>IDX Weekly HC</span><b style="background:linear-gradient(90deg,#10b981,#0ea5e9);color:#fff;font-size:7px;padding:1px 4px;border-radius:3px">ML</b></button>
-        <button class="nav-item" data-view="idx_intelligence" aria-label="Zaiden Fundamental Review" title="Zaiden Fundamental Review"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg></span><span>Zaiden Fundamental Review</span></button>
-        <button class="nav-item" data-view="chat" aria-label="Zaiden AI Chat" title="Zaiden AI"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Zaiden AI</span><b style="background:linear-gradient(90deg,#3d7bff,#9b5de5);color:#fff;font-size:7px">AI</b></button>
-      </nav>
-
-      <div class="nav-label nav-label-spaced" style="margin-top:6px">PREFERENSI</div>
-      <nav>
+        <button class="nav-item" data-view="daily" aria-label="Data dan Database" title="Data &amp; Database — Harian, Master, Kepemilikan"><span class="nav-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span>Data &amp; Database</span></button>
         <button class="nav-item" data-view="settings" aria-label="Pengaturan Tampilan" title="Pengaturan"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>Pengaturan</span></button>
-      </nav>
-      <div class="nav-label nav-label-spaced">DATA INTERNAL</div>
-      <nav>
-        <button class="nav-item" data-view="dashboard" aria-label="Dashboard" title="Dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span>Dashboard</span></button>
-        <button class="nav-item" data-view="ownership" aria-label="Kepemilikan di atas satu persen" title="Kepemilikan &gt;1%"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Kepemilikan &gt;1%</span><b id="ownershipBadge">—</b></button>
-        <button class="nav-item" data-view="stocks" aria-label="Master Saham IDX" title="Master Saham IDX"><span class="nav-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span>Master Saham IDX</span><b id="stockBadge">—</b></button>
       </nav>
     </div>
     <div class="sidebar-foot">
@@ -78,11 +62,35 @@
 
   <main>
     <header class="topbar">
-      <div><p class="breadcrumb">DATA PASAR MODAL / <span id="breadcrumbCurrent">DASHBOARD</span></p><h1 id="pageTitle">Dashboard Kepemilikan Saham</h1><p class="page-subtitle" id="pageSubtitle">Pantau struktur kepemilikan saham di atas 1% secara menyeluruh.</p></div>
-      <div class="top-actions"><span class="last-sync"><i></i><span>Database lokal aktif<small id="lastUpdated">SQLite · memuat status</small></span></span><button id="primaryAddBtn" class="btn primary">＋ Input data</button></div>
+      <div><p class="breadcrumb">DATA PASAR MODAL / <span id="breadcrumbCurrent">PASAR HARI INI / MARKET PULSE</span></p><h1 id="pageTitle">Market Pulse</h1><p class="page-subtitle" id="pageSubtitle">Baca breadth, partisipasi, aktivitas, dan arus asing seluruh pasar.</p></div>
+      <div class="top-actions"><span class="last-sync"><i></i><span>Database lokal aktif<small id="lastUpdated">SQLite · memuat status</small></span></span><button id="primaryAddBtn" class="btn primary" hidden>＋ Input data</button></div>
     </header>
 
-    <section id="dashboardView" class="view">
+    <div id="viewSubnav" class="view-subnav">
+      <div class="subnav-bar" data-group="market">
+        <button type="button" class="subnav-tab active" data-view="market">Market Pulse</button>
+        <button type="button" class="subnav-tab" data-view="flow">Flow &amp; Likuiditas</button>
+        <button type="button" class="subnav-tab" data-view="accumulation">Akumulasi Transaksi</button>
+        <button type="button" class="subnav-tab" data-view="broker">Aktivitas Broker</button>
+      </div>
+      <div class="subnav-bar" data-group="screener" hidden>
+        <button type="button" class="subnav-tab" data-view="screener">Technical Screener</button>
+        <button type="button" class="subnav-tab" data-view="signals">Prediksi Sinyal</button>
+        <button type="button" class="subnav-tab" data-view="weekly">IDX Weekly HC <b class="badge-ml">ML</b></button>
+      </div>
+      <div class="subnav-bar" data-group="stocklab" hidden>
+        <button type="button" class="subnav-tab" data-view="stocklab">Stock Lab</button>
+        <button type="button" class="subnav-tab" data-view="idx_intelligence">Fundamental Review</button>
+      </div>
+      <div class="subnav-bar" data-group="daily" hidden>
+        <button type="button" class="subnav-tab" data-view="daily">Data Harian <b id="dailyBadge">—</b></button>
+        <button type="button" class="subnav-tab" data-view="stocks">Master Saham IDX <b id="stockBadge">—</b></button>
+        <button type="button" class="subnav-tab" data-view="ownership">Kepemilikan &gt;1% <b id="ownershipBadge">—</b></button>
+        <button type="button" class="subnav-tab" data-view="dashboard">Ikhtisar Kepemilikan</button>
+      </div>
+    </div>
+
+    <section id="dashboardView" class="view" hidden>
       <div class="period-strip"><div><span class="section-kicker">RINGKASAN EKSEKUTIF</span><h2>Ikhtisar data kepemilikan</h2></div><label>Periode analisis<select id="dashboardMonth"><option value="latest">Bulan terbaru</option><option value="all">Seluruh periode</option></select></label></div>
 
       <div class="metrics-grid">
@@ -279,16 +287,16 @@
       </div>
 
       <article class="data-card">
-        <div class="filter-bar" style="border-bottom: 1px solid var(--line); justify-content: space-between; align-items: center;">
+        <div class="filter-bar filter-bar-split">
           <div class="segmented" id="accumulationTab">
             <button class="active" data-tab="all">Semua Saham</button>
             <button data-tab="stock">Per Saham</button>
           </div>
-          <div style="display: flex; gap: 8px; align-items: center;">
-            <form id="accumulationStockForm" style="display: none; align-items: center; gap: 7px; margin: 0;">
-              <label class="ticker-input" style="border: 1px solid #dce3ec; border-radius: 8px; background: #fff; display: flex; align-items: center; overflow: hidden; height: 35px;">
-                <span style="padding: 9px; background: #eef3fb; color: #3b68bd; font-size: .67rem; font-weight: 850;">IDX</span>
-                <input id="accumulationTicker" list="analyticsTickerList" value="BBCA" maxlength="15" autocomplete="off" style="width: 80px; border: 0; outline: 0; padding: 8px 10px; font-weight: 850; text-transform: uppercase;">
+          <div class="acc-controls">
+            <form id="accumulationStockForm" class="acc-ticker-form">
+              <label class="ticker-input">
+                <span>IDX</span>
+                <input id="accumulationTicker" list="analyticsTickerList" value="BBCA" maxlength="15" autocomplete="off">
               </label>
             </form>
             <div class="drp-wrap" id="accDrpWrap">
@@ -304,27 +312,27 @@
         
         <!-- MODE SEMUA SAHAM -->
         <div id="accumulationAllPanel">
-          <div class="filter-bar" style="background:#fbfcfd; border-bottom: 1px solid var(--line);">
+          <div class="filter-bar filter-bar-subtle">
             <label class="search-box"><span class="nav-icon">⌕</span><input id="accumulationAllSearch" placeholder="Cari kode atau nama emiten…"></label>
-            <button id="accumulationAllExportBtn" class="btn secondary" style="margin-left: auto;">↓ Export CSV</button>
+            <button id="accumulationAllExportBtn" class="btn secondary ml-auto">↓ Export CSV</button>
           </div>
           <div class="table-wrap">
             <table class="wide-table">
               <thead>
                 <tr>
-                  <th style="cursor: pointer;" data-sort="code">Kode ↕</th>
-                  <th style="cursor: pointer;" data-sort="name">Nama Emiten ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="active_days">Hari ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="start_price">Awal ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="end_price">Akhir ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="change_pct">Return ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="volume">Volume ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="value">Nilai Transaksi ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="net_foreign">Net Asing (S) ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="net_foreign_value_est">Est Net Value (Rp) ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="vwap">VWAP ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="low">Low ↕</th>
-                  <th class="number" style="cursor: pointer;" data-sort="high">High ↕</th>
+                  <th class="th-sortable" data-sort="code">Kode ↕</th>
+                  <th class="th-sortable" data-sort="name">Nama Emiten ↕</th>
+                  <th class="number th-sortable" data-sort="active_days">Hari ↕</th>
+                  <th class="number th-sortable" data-sort="start_price">Awal ↕</th>
+                  <th class="number th-sortable" data-sort="end_price">Akhir ↕</th>
+                  <th class="number th-sortable" data-sort="change_pct">Return ↕</th>
+                  <th class="number th-sortable" data-sort="volume">Volume ↕</th>
+                  <th class="number th-sortable" data-sort="value">Nilai Transaksi ↕</th>
+                  <th class="number th-sortable" data-sort="net_foreign">Net Asing (S) ↕</th>
+                  <th class="number th-sortable" data-sort="net_foreign_value_est">Est Net Value (Rp) ↕</th>
+                  <th class="number th-sortable" data-sort="vwap">VWAP ↕</th>
+                  <th class="number th-sortable" data-sort="low">Low ↕</th>
+                  <th class="number th-sortable" data-sort="high">High ↕</th>
                 </tr>
               </thead>
               <tbody id="accumulationAllBody">
@@ -344,39 +352,39 @@
         
         <!-- MODE PER SAHAM -->
         <div id="accumulationStockPanel" style="display: none;">
-          <div class="stock-profile-hero" style="margin: 15px; background: linear-gradient(120deg,#131f34,#1c3352); padding: 18px 22px;">
+          <div class="stock-profile-hero acc-stock-hero">
             <div>
-              <span id="accumulationStockTicker" class="hero-ticker" style="background: #7857d8;">—</span>
+              <span id="accumulationStockTicker" class="hero-ticker violet">—</span>
               <span id="accumulationStockBoard" class="board-badge">—</span>
-              <h2 id="accumulationStockCompany" style="margin: 6px 0 3px; font-size: 1.2rem;">—</h2>
-              <p id="accumulationStockNote" style="font-size: .65rem; color: #8fa7ca;">—</p>
+              <h2 id="accumulationStockCompany">—</h2>
+              <p id="accumulationStockNote">—</p>
             </div>
-            <div class="hero-price" style="text-align: right;">
+            <div class="hero-price">
               <small>Total Akumulasi Asing</small>
-              <strong id="accumulationStockTotalNet" style="font-size: 1.6rem;">—</strong>
-              <span id="accumulationStockAdvice" style="font-size: .75rem; font-weight: 750;">—</span>
+              <strong id="accumulationStockTotalNet">—</strong>
+              <span id="accumulationStockAdvice">—</span>
             </div>
           </div>
           
           <!-- Visual SVG Chart -->
-          <div class="panel" style="margin: 15px; border: 1px solid var(--line); border-radius: 12px; padding: 19px;">
-            <div class="panel-head" style="margin-bottom: 12px;">
+          <div class="panel acc-stock-panel-card">
+            <div class="panel-head">
               <div>
                 <span class="section-kicker">GRAFIK HISTORIS</span>
                 <h3>Pergerakan Harga, VWAP, &amp; Net Asing per Periode</h3>
               </div>
-              <div class="chart-key" style="display: flex; gap: 11px; font-size: .65rem;">
-                <span class="close-key" style="--legend:#2f68e8;">Harga Akhir</span>
-                <span class="sma20-key" style="--legend:#d89422;">VWAP</span>
-                <span class="green" style="--legend:#169768;">Net Buy Asing</span>
-                <span class="red" style="--legend:#d94355;">Net Sell Asing</span>
+              <div class="chart-key">
+                <span class="close-key">Harga Akhir</span>
+                <span class="sma20-key">VWAP</span>
+                <span class="green">Net Buy Asing</span>
+                <span class="red">Net Sell Asing</span>
               </div>
             </div>
-            <div id="accumulationStockChart" class="analytics-chart" style="min-height: 220px;"></div>
+            <div id="accumulationStockChart" class="analytics-chart acc-stock-chart"></div>
           </div>
 
-          <div class="filter-bar" style="background:#fbfcfd; border-bottom: 1px solid var(--line); justify-content: space-between;">
-            <span style="align-self: center; font-size: var(--fs-sm); font-weight: 750; color: var(--muted);" id="accumulationStockTableTitle">Tabel Riwayat Breakdown</span>
+          <div class="filter-bar filter-bar-subtle filter-bar-split">
+            <span class="acc-table-title" id="accumulationStockTableTitle">Tabel Riwayat Breakdown</span>
             <button id="accumulationStockExportBtn" class="btn secondary">↓ Export CSV</button>
           </div>
           <div class="table-wrap">
@@ -719,24 +727,24 @@
 
     <!-- ═══════════════════════ ZAIDEN FUNDAMENTAL REVIEW ═══════════════════════ -->
     <section id="idx_intelligenceView" class="view" hidden>
-      <div class="analysis-disclaimer" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="analysis-disclaimer disclaimer-action-bar">
         <div>
           <p><b>Zaiden Fundamental Review</b> — Analisis Terintegrasi Data Fundamental (IDX Screener) &amp; Historis Perdagangan (Sejak 2020).</p>
-          <div style="margin-top: 8px;">
-            <span id="idxIntelligenceAsOf" style="display:inline-block; padding: 4px 8px; background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 4px; font-weight: 600; font-size: 0.85rem;" aria-live="polite">Memuat data…</span>
+          <div>
+            <span id="idxIntelligenceAsOf" class="status-pill-ok" aria-live="polite">Memuat data…</span>
           </div>
         </div>
-        <button id="btnAutoSyncIdx" class="btn primary" type="button" style="background: linear-gradient(135deg, #10b981, #059669); border:none; color:#fff; font-weight:600; padding:8px 16px; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:6px;">
-          <span>⚡</span> <span>Auto Sync Harian (IDX Update)</span>
+        <button id="btnAutoSyncIdx" class="btn primary" type="button">
+          <span>Auto Sync Harian (IDX Update)</span>
         </button>
       </div>
       
       <!-- Data Coverage Dashboard -->
-      <article class="data-card coverage-card" style="margin-bottom: 24px; border: 1px solid var(--border-subtle); background: var(--bg-surface);">
-        <div class="data-card-head" style="padding: 16px;">
+      <article class="data-card coverage-card">
+        <div class="data-card-head card-pad">
           <div><span class="section-kicker">DATA COVERAGE</span><h3>Status Sinkronisasi &amp; Database Engine</h3></div>
         </div>
-        <div class="metrics-grid" style="grid-template-columns:repeat(6,1fr)" id="coverageDashboard">
+        <div class="coverage-grid" id="coverageDashboard">
           <div class="metric-card"><div class="metric-icon blue">📊</div><div class="metric-copy"><span>Total Baris Harian</span><strong id="covDailyRows">—</strong><small id="covDailyDates">— hari bursa</small></div></div>
           <div class="metric-card"><div class="metric-icon violet">📅</div><div class="metric-copy"><span>Tersedia Sejak</span><strong id="covDailyStart">—</strong><small>s.d. <span id="covDailyEnd">—</span></small></div></div>
           <div class="metric-card"><div class="metric-icon green">💹</div><div class="metric-copy"><span>Cakupan PER / PBV</span><strong id="covFunCoverage">—</strong><small id="covFunReason">dari saham dengan data</small></div></div>
@@ -746,7 +754,7 @@
         </div>
       </article>
 
-      <div class="panel-head segmented" style="margin-bottom:1rem; padding: 12px; background: var(--bg-surface);">
+      <div class="bdm-tabs-bar">
         <button class="active" onclick="switchIdxIntelligenceTab('fundamental')" id="btnTabFundamental">Fundamental &amp; Valuasi</button>
         <button onclick="switchIdxIntelligenceTab('harian')" id="btnTabHarian">Ringkasan Perdagangan Harian</button>
         <button onclick="switchIdxIntelligenceTab('quant')" id="btnTabQuant">Analisis Quant &amp; Quality Review</button>
@@ -755,7 +763,7 @@
 
       <!-- Tab Fundamental & Valuasi -->
       <div id="tabFundamental">
-        <article class="data-card" style="margin-bottom:16px;">
+        <article class="data-card mb-16">
           <div class="data-card-head">
             <div><span class="section-kicker">SEBARAN SEKTOR</span><h3>Distribusi Emiten per Sektor</h3><p>Jumlah saham dengan data fundamental, dikelompokkan per sektor GICS.</p></div>
           </div>
@@ -817,22 +825,22 @@
             <div><span class="section-kicker">QUANTITATIVE REVIEW</span><h2>Analisis Matriks Kualitas &amp; Valuasi Quant</h2><p>Klasifikasi otomatis berbasis gabungan indikator Fundamental (Screener) &amp; Historis Transaksi (2020-sekarang).</p></div>
           </div>
           
-          <div class="metrics-grid four" style="padding: 16px;">
-            <div class="metric-card" style="border-left: 4px solid #10b981;">
+          <div class="metrics-grid four card-pad">
+            <div class="metric-card accent-green">
               <div class="metric-copy"><span>💎 Super Value (High ROE &amp; Low PBV)</span><strong id="quantSuperValueCount">—</strong><small>ROE &gt;12%, PBV &lt;1.5, DER &lt;1.5</small></div>
             </div>
-            <div class="metric-card" style="border-left: 4px solid #3b82f6;">
+            <div class="metric-card accent-blue">
               <div class="metric-copy"><span>🚀 High Quality Growth</span><strong id="quantGrowthCount">—</strong><small>ROE &gt;15%, ROA &gt;8%</small></div>
             </div>
-            <div class="metric-card" style="border-left: 4px solid #f59e0b;">
+            <div class="metric-card accent-amber">
               <div class="metric-copy"><span>⚠️ Potential Value Trap</span><strong id="quantValueTrapCount">—</strong><small>PBV &lt;0.8 tetapi ROE negatif / DER &gt;2.5</small></div>
             </div>
-            <div class="metric-card" style="border-left: 4px solid #ef4444;">
+            <div class="metric-card accent-red">
               <div class="metric-copy"><span>💸 Overvalued Warning</span><strong id="quantOvervaluedCount">—</strong><small>PBV &gt;4.0 &amp; ROE &lt;5%</small></div>
             </div>
           </div>
 
-          <div class="filter-bar analytics-filter" style="padding: 0 16px 16px;">
+          <div class="filter-bar analytics-filter card-pad-x">
             <label class="search-box"><span>⌕</span><input id="quantSearch" placeholder="Cari kode saham / filter kategori…"></label>
             <select id="quantCategoryFilter" class="compact-select">
               <option value="all">Semua Kategori Quant</option>
@@ -866,26 +874,26 @@
       <!-- Tab Growth Screener (Compounder) -->
       <div id="tabGrowth" hidden>
         <article class="data-card screener-card">
-          <div class="data-card-head" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div class="data-card-head card-head-split">
             <div><span class="section-kicker">GROWTH CONSISTENCY</span><h2>Compounder Screener</h2><p>Emiten dengan laba/pendapatan yang naik konsisten dari tahun ke tahun &amp; kuartal ke kuartal.</p></div>
-            <button id="btnSyncGrowth" class="btn secondary" type="button" style="padding:8px 16px;">🔄 Sinkronkan Data Historis</button>
+            <button id="btnSyncGrowth" class="btn secondary" type="button">Sinkronkan Data Historis</button>
           </div>
-          <div class="analysis-disclaimer" style="margin:0 16px 12px;">
+          <div class="analysis-disclaimer sub-disclaimer">
             <small id="growthCoverageNote">Kedalaman data mengikuti ketersediaan sumber (yfinance) per emiten — umumnya ~4 tahun buku / ~5 kuartal terakhir, bukan penuh sejak 2020.</small>
-            <small id="growthSyncStatus" style="display:block; margin-top:4px; color:var(--text-muted);"></small>
+            <small id="growthSyncStatus" class="sync-status-note"></small>
           </div>
 
-          <div class="metrics-grid four" style="padding: 0 16px 16px;">
-            <div class="metric-card" style="border-left: 4px solid #10b981;">
+          <div class="metrics-grid four card-pad-x">
+            <div class="metric-card accent-green">
               <div class="metric-copy"><span>🏆 Consistent Compounder</span><strong id="growthCompounderCount">—</strong><small>Laba naik di SETIAP periode tahunan tersedia</small></div>
             </div>
-            <div class="metric-card" style="border-left: 4px solid #3b82f6;">
+            <div class="metric-card accent-blue">
               <div class="metric-copy"><span>📈 Growing</span><strong id="growthGrowingCount">—</strong><small>Laba naik di tahun terakhir</small></div>
             </div>
-            <div class="metric-card" style="border-left: 4px solid #ef4444;">
+            <div class="metric-card accent-red">
               <div class="metric-copy"><span>📉 Declining</span><strong id="growthDecliningCount">—</strong><small>Laba turun di tahun terakhir</small></div>
             </div>
-            <div class="metric-card" style="border-left: 4px solid #f59e0b;">
+            <div class="metric-card accent-amber">
               <div class="metric-copy"><span>🔀 Volatile</span><strong id="growthVolatileCount">—</strong><small>Data tidak cukup / naik-turun</small></div>
             </div>
           </div>
@@ -1030,8 +1038,8 @@
 
   <div id="toast" class="toast"><span id="toastIcon">✓</span><div><b id="toastTitle">Berhasil</b><small id="toastMessage"></small></div></div>
   <script src="./assets/vendor/chart.umd.min.js"></script>
-  <script src="./assets/app.js?v=20261205-02"></script>
-  <script src="./assets/analytics.js?v=20260712-08"></script>
+  <script src="./assets/app.js?v=20261207-01"></script>
+  <script src="./assets/analytics.js?v=20261207-01"></script>
   <script src="./assets/drp.js?v=20260712-01"></script>
   <script src="./assets/accumulation.js?v=20260712-02"></script>
   <script src="./assets/broker.js?v=20261205-01"></script>

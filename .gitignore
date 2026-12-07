@@ -37,3 +37,9 @@ Thumbs.db
 .env
 .env.*
 *.local.json
+
+# ── Local AI memory & handoff (machine-specific) ────────────────────────
+.ingatan.toml
+.mcp.json
+.claude/
+HANDOFF.md

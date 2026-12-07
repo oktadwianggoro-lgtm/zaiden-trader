@@ -171,7 +171,7 @@
   }
 
   function showTableError(body, columns, error) {
-    body.innerHTML = `<tr><td colspan="${columns}"><div class="inline-error"><b>Data belum dapat dimuat</b><span>${esc(error.message)}</span><button type="button" data-retry-view="${esc(document.querySelector('.nav-item.active')?.dataset.view || '')}">Coba lagi</button></div></td></tr>`;
+    body.innerHTML = `<tr><td colspan="${columns}"><div class="inline-error"><b>Data belum dapat dimuat</b><span>${esc(error.message)}</span><button type="button" data-retry-view="${esc(window.zaidenActiveView || document.querySelector('.nav-item.active')?.dataset.view || '')}">Coba lagi</button></div></td></tr>`;
   }
 
   function downsample(items, maximum = 420) {

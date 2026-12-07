@@ -94,3 +94,102 @@
   stroke-linejoin: round;
   display: block;
 }
+
+/* #10 Unified component system: buttons, tabs, and hero cards */
+.btn,
+.sig-refresh-btn,
+.sig-export-btn,
+.wfb-refresh,
+.btn-primary,
+.sync-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  line-height: 1.25;
+  transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+
+.btn.primary,
+.btn-primary,
+#btnAutoSyncBdm {
+  background: var(--blue, #2f68e8) !important;
+  border: 1px solid var(--blue, #2f68e8) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(47, 104, 232, .22) !important;
+}
+.btn.primary:hover,
+.btn-primary:hover,
+#btnAutoSyncBdm:hover {
+  filter: brightness(1.06);
+}
+
+/* Unified tab & segmented controls */
+.sig-horizon-tabs,
+.broker-tabs,
+.weekly-tabs,
+#idx_intelligenceView .segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.sig-horizon-btn,
+.broker-tab-btn,
+.weekly-tab-btn,
+.wfb-btn,
+#idx_intelligenceView .segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 13px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--line, #e6eaf0) !important;
+  background: var(--card, #fff) !important;
+  color: var(--muted, #64748b) !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.sig-horizon-btn:hover,
+.broker-tab-btn:hover,
+.weekly-tab-btn:hover,
+.wfb-btn:hover,
+#idx_intelligenceView .segmented button:hover {
+  border-color: var(--blue, #2f68e8) !important;
+  color: var(--blue, #2f68e8) !important;
+}
+
+.sig-horizon-btn.active,
+.broker-tab-btn.active,
+.weekly-tab-btn.active,
+.wfb-btn.active,
+#idx_intelligenceView .segmented button.active {
+  background: var(--blue, #2f68e8) !important;
+  border-color: var(--blue, #2f68e8) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(47, 104, 232, .2) !important;
+}
+
+.weekly-tabs {
+  border-bottom: 0 !important;
+  padding-bottom: 4px;
+}
+
+/* Unified hero card geometry */
+.market-hero,
+.stock-profile-hero,
+.daily-hero {
+  border-radius: 14px;
+  padding: 22px 26px;
+}
